@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>AI Video Studio</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    background: #0b0f17;
+    color: white;
+    font-family: Arial;
+}
+
+/* LAYOUT PRINCIPAL */
+.app {
+    display: grid;
+    grid-template-columns: 260px 1fr 340px;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    background: #0f172a;
+    padding: 20px;
+    border-right: 1px solid #1f2937;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.menu-item {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #111827;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background: #1f2937;
+}
+
+/* CENTRO */
+.main {
+    padding: 40px;
+}
+
+textarea {
+    width: 100%;
+    height: 140px;
+    background: #0f172a;
+    border: 1px solid #1f2937;
+    color: white;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+select {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: #0f172a;
+    color: white;
+    border-radius: 10px;
+    border: 1px solid #1f2937;
+}
+
+button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* PREVIEW */
+.right {
+    background: #0f172a;
+    padding: 20px;
+    border-left: 1px solid #1f2937;
+}
+
+video {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+.card-box {
+    background: #111827;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* HEADER ESTILO SAAS */
+.topbar {
+    padding: 15px;
+    border-bottom: 1px solid #1f2937;
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+.badge-ai {
+    background: #22c55e;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="topbar">
+    🎬 AI Video Studio <span class="badge-ai">Beta SaaS</span>
+</div>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Menu</h2>
+
+        <div class="menu-item">➕ Criar vídeo</div>
+        <div class="menu-item">📁 Meus vídeos</div>
+        <div class="menu-item">🎨 Templates virais</div>
+        <div class="menu-item">🚀 Exportações</div>
+        <div class="menu-item">👤 Conta</div>
+    </div>
+
+    <!-- CENTRO -->
+    <div class="main">
+
+        <h3>Crie vídeos com IA</h3>
+
+        <form action="/gerar" method="POST">
+
+            <textarea name="texto" placeholder="Digite sua ideia de vídeo..."></textarea>
+
+            <select name="template">
+                <option value="motivacional">🔥 Motivacional</option>
+                <option value="educacional">📘 Educacional</option>
+                <option value="story">🎬 Storytelling</option>
+            </select>
+
+            <select name="formato">
+                <option value="vertical">📱 TikTok / Reels (1080x1920)</option>
+                <option value="youtube">📺 YouTube (1920x1080)</option>
+            </select>
+
+            <select name="duracao">
+                <option value="30">30 segundos</option>
+                <option value="60">1 minuto</option>
+                <option value="180">3 minutos</option>
+                <option value="300">5 minutos</option>
+            </select>
+
+            <button class="btn btn-success">🚀 Gerar Vídeo IA</button>
+
+        </form>
+
+    </div>
+
+    <!-- DIREITA -->
+    <div class="right">
+
+        <h4>📺 Preview</h4>
+
+        <video controls src="/video"></video>
+
+        <div class="card-box">
+            🔊 Áudio IA gerado automaticamente
+        </div>
+
+        <div class="card-box">
+            🎵 Música de fundo aplicada
+        </div>
+
+        <div class="card-box">
+            ⚡ Status: pronto para exportação
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
